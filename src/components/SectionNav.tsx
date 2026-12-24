@@ -18,6 +18,15 @@ export default function SectionNav() {
   const [current, setCurrent] = useState(0);
   const lenis = useRef<Lenis | null>(null);
 
+  // The browser looks for the #section before React has drawn it, so links
+  // like /#experience need a scroll once the page is on screen.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) {
+      document.getElementById(id)?.scrollIntoView();
+    }
+  }, []);
+
   useEffect(() => {
     if (prefersReducedMotion()) {
       return;
